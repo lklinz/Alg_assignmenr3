@@ -35,8 +35,10 @@ def linear_search(data, target):
     """
     # TODO: Implement linear search that loops through each element and returns its index if found and -1 if not found.
     
-    pass # Delete pass and write your code here
-
+    for item in range(len(data)):
+        if data[item] == target:
+            return item
+    return -1
 
 # ============================================================================
 # PART 2: Binary Search (Iterative)
@@ -67,8 +69,25 @@ def binary_search_iterative(data, target):
     """
     # TODO: Implement iterative binary search that uses iteration to find the target. Return the index if found and -1 if not found.
     
-    pass # Delete pass and write your code here
+    left = 0
+    right = len(data)-1
 
+
+    while left <= right:
+
+        middle = (left+right)//2
+        compare_item = data[middle]
+
+        if compare_item == target:
+            return middle
+        
+        elif compare_item < target:
+            left = middle+1
+        
+        elif compare_item > target:
+            right = middle -1
+            
+    return -1
 
 # ============================================================================
 # PART 3: Binary Search (Recursive)
@@ -104,8 +123,18 @@ def binary_search_recursive(data, target, left=None, right=None):
     
     # TODO: Implement recursive binary search that uses recursion to find the target. Return the index if found and -1 if not found. Note that default parameters are already handled above.
 
+    if left > right:
+        return -1
     
-    pass # Delete pass and write your code here
+    middle = (left + right)//2
+    compare_item = data[middle]
+
+    if compare_item == target:
+        return middle
+    elif compare_item > target:
+        return binary_search_recursive(data, target, left, middle-1)
+    else:
+        return binary_search_recursive(data, target, middle+1, right)
 
 
 # ============================================================================
@@ -285,6 +314,6 @@ if __name__ == "__main__":
     
     # test_search_correctness()
     # benchmark_all_datasets()
-    # analyze_preprocessing_costs()
+    analyze_preprocessing_costs()
     
     print("\n⚠ Uncomment the test functions in the main block to run benchmarks!")
